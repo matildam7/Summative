@@ -1,2 +1,5 @@
 raw/*
 !raw/.gitkeep
+
+clean/*
+!clean/.gitkeep
