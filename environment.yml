@@ -4,4 +4,4 @@ channels:
   - bioconda
 dependencies:
   - snakemake
-  - ncbi-entrez-direct    
+  - entrez-direct    
