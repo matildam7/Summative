@@ -1,0 +1,6 @@
+name: env_2863500
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - snakemake
