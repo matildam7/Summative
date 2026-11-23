@@ -4,4 +4,7 @@
 #using tabs as the separator and adding N/A where data is missing
 xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -element MedlineCitation/PMID ArticleTitle PubDate/Year > clean/articles.tsv
 
-#add header row to tsv 
+#add tab separated column names to tsv
+# -i edits the original file and 1i means to insert the text before line 1
+#\t between each column name means they are tab separated
+sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
