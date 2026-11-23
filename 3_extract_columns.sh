@@ -1,2 +1,2 @@
 #!/bin/bash
-xtract -input raw/individual_articles/article_1.xml -pattern PubmedArticle -sep "\t" -def "N/A" -element MedlineCitation/PMID ArticleTitle PubDate/Year > test.tsv
+xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -element MedlineCitation/PMID ArticleTitle PubDate/Year > clean/articles.tsv
