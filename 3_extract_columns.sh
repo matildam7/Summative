@@ -13,6 +13,9 @@ sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
 row_count=$(wc -l clean/articles.tsv)
 echo "Number of rows: $row_count"
 
+#check that all rows have 3 columns
+cat clean/articles.tsv | awk -F'\t' '{print NF}' | grep -v 3 | sort -u
+
 #remove xml tags
 #remove all occurrences of <em> or </em> 
  sed -i 's/<em>\|<\/em>//g' clean/articles.tsv
