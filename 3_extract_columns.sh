@@ -14,7 +14,14 @@ row_count=$(wc -l clean/articles.tsv)
 echo "Number of rows: $row_count"
 
 #check that all rows have 3 columns
-cat clean/articles.tsv | awk -F'\t' '{print NF}' | grep -v 3 | sort -u
+column_check=$(cat clean/articles.tsv | awk -F'\t' '{print NF}' | grep -v 3 | sort -u)
+
+if [ -z "$column_check" ]
+then 
+    echo "All rows have 3 columns"
+else
+    echo "Rows that don't have 3 columns: $column_check"
+fi
 
 #remove xml tags
 #remove all occurrences of <em> or </em> 
