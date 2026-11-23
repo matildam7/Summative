@@ -8,3 +8,6 @@ xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -elem
 # -i edits the original file and 1i means to insert the text before line 1
 #\t between each column name means they are tab separated
 sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
+
+#remove xml tags
+ sed -i 's/\<em>//g' tests.tsv 
