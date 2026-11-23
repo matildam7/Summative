@@ -9,6 +9,10 @@ xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -elem
 #\t between each column name means they are tab separated
 sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
 
+#store the number of a rows as a variable
+row_count=$(wc -l clean/articles.tsv)
+echo "Number of rows: $row_count"
+
 #remove xml tags
 #remove all occurrences of <em> or </em> 
  sed -i 's/<em>\|<\/em>//g' clean/articles.tsv
