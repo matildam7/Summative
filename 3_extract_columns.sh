@@ -11,4 +11,5 @@ sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
 
 #remove xml tags
 #remove all occurrences of <em> or </em> 
- sed -i 's/<\em>\|/<em>//g' tests.tsv 
+ sed -i 's/<em>\|<\/em>//g' test.tsv 
+
