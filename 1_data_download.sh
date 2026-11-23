@@ -1,9 +1,22 @@
 #!/bin/bash
+#find articles with antimicrobial resistance in the title and then 
+#use a pipeline to pass these articles found into efetch which downloads 
+#the articles into the raw directory into a file called articles.xml and 
+#uses the -format flag to make this an xml file
 esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
 
-
+#count the number of times that "PubmedArticle" appears in the xml file and store this as a variable
 articles=$(grep -c "<PubmedArticle>" raw/articles.xml) 
-books=$(grep -c "<PubmedBookArticle>" raw/articles.xml) 
+
+#this is 17126 which is less than the number of articles found by esearch
+#after looking through the xml file, some articles are "PubmedBookArticle"s 
+#count the number of times that "PubmedBookArticle" appears in the xml file and store this as a variable
+books=$(grep -c "<PubmedBookArticle>" raw/articles.xml)
+
+#add the two variables together to get the total article number and store this in a variable
 count=$((articles+books))
+
+#display the message "Article count, followed by the number of articles stored in the count variable"
+
 echo "Article count: $count"
