@@ -10,4 +10,5 @@ xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -elem
 sed -i '1i pmid\ttitle\tyear' clean/articles.tsv
 
 #remove xml tags
- sed -i 's/\<em>//g' tests.tsv 
+#remove all occurrences of <em> or </em> 
+ sed -i 's/<\em>\|/<em>//g' tests.tsv 
