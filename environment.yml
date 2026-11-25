@@ -4,4 +4,6 @@ channels:
   - bioconda
 dependencies:
   - snakemake
-  - entrez-direct    
+  - entrez-direct
+  - r-base=4.4.1
+  - r-tidyverse=2.0.0    
