@@ -14,7 +14,7 @@ row_count=$(wc -l clean/articles.tsv)
 echo "Number of rows: $row_count"
 
 #check that all rows have 3 columns
-column_check=$(cat clean/articles.tsv | awk -F'\t' '{print NF}' | grep -v 3 | sort -u)
+column_check=$(awk -F'\t' 'NF != 3   {print NR": " NF" columns"}' clean/articles.tsv)
 
 if [ -z "$column_check" ]
 then 
