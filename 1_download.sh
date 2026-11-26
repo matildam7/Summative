@@ -6,6 +6,9 @@
 esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
 
+#expected number of articles variable
+expected=$(esearch -db pubmed -query "antimicrobial resistance[ti]" | xtract -pattern ENTREZ_DIRECT -element Count)
+
 #count the number of times that "PubmedArticle" appears in the xml file and store this as a variable
 articles=$(grep -c "<PubmedArticle>" raw/articles.xml) 
 
