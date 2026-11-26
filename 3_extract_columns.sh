@@ -13,14 +13,14 @@ sed -i '1i pmid\ttitle\tyear\tdescriptor_terms' clean/articles.tsv
 row_count=$(wc -l clean/articles.tsv)
 echo "Number of rows: $row_count"
 
-#check that all rows have 3 columns
-column_check=$(awk -F'\t' 'NF != 3   {print NR": " NF" columns"}' clean/articles.tsv)
+#check that all rows have 4 columns
+column_check=$(awk -F'\t' 'NF != 4   {print NR": " NF" columns"}' clean/articles.tsv)
 
 if [ -z "$column_check" ]
 then 
-    echo "All rows have 3 columns"
+    echo "All rows have 4 columns"
 else
-    echo "Rows that don't have 3 columns: $column_check"
+    echo "Rows that don't have 4 columns: $column_check"
 fi
 
 #remove xml tags
