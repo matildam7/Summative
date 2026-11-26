@@ -21,7 +21,7 @@ books=$(grep -c "<PubmedBookArticle>" raw/articles.xml)
 count=$((articles+books))
 
 #if statement to check whether the correct number of articles were downloaded
-if [ "$expected -eq $count"]
+if [ "$expected -eq $count" ]
 then
     echo "All $count articles were downloaded"
 else
