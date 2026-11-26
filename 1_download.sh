@@ -20,6 +20,13 @@ books=$(grep -c "<PubmedBookArticle>" raw/articles.xml)
 #add the two variables together to get the total article number and store this in a variable
 count=$((articles+books))
 
-#display the message "Article count, followed by the number of articles stored in the count variable"
+#if statement to check whether the correct number of articles were downloaded
+if [ "$expected -eq $count"]
+then
+    echo "All $count articles were downloaded"
+else
+    echo "$count of $expected articles downloaded"
+fi
 
+#display the message "Article count, followed by the number of articles stored in the count variable"
 echo "Article count: $count"
