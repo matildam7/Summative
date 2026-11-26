@@ -2,12 +2,12 @@
 
 #use the xtract command to extract the year and title of each article and create a tsv file inside the clean directory
 #using tabs as the separator and adding N/A where data is missing
-xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -element MedlineCitation/PMID PubDate/Year ArticleTitle DescriptorName > clean/articles.tsv
+xtract -input raw/articles.xml -pattern PubmedArticle -sep "\t" -def "N/A" -element MedlineCitation/PMID PubDate/Year ArticleTitle -sep "|" -element DescriptorName > clean/articles.tsv
 
 #add tab separated column names to tsv
 # -i edits the original file and 1i means to insert the text before line 1
 #\t between each column name means they are tab separated
-sed -i '1i pmid\ttitle\tyear\tdescriptor_terms' clean/articles.tsv
+sed -i '1i pmid\tyear\ttitle\tdescriptor_terms' clean/articles.tsv
 
 #store the number of a rows as a variable
 row_count=$(wc -l clean/articles.tsv)
