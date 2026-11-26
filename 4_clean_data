@@ -1,4 +1,11 @@
 #!/bin/bash
+#remove xml tags
+#remove all occurrences of <em> or </em> 
+ sed -i 's/<em>\|<\/em>//g' clean/articles.tsv
+#remove all remaining occurrences of < and >
+#using square brackets so that either < or > matched are replaced 
+sed -i 's/[<>]//g' clean/articles.tsv
+
 #check whether any article names are missing
 #this command says that for column 2(article name), print the line number when the number of characters is 0 
 #store this in a variable called "missing_names"

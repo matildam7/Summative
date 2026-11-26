@@ -22,10 +22,3 @@ then
 else
     echo "Rows that don't have 4 columns: $column_check"
 fi
-
-#remove xml tags
-#remove all occurrences of <em> or </em> 
- sed -i 's/<em>\|<\/em>//g' clean/articles.tsv
-#remove all remaining occurrences of < and >
-#using square brackets so that either < or > matched are replaced 
-sed -i 's/[<>]//g' clean/articles.tsv
