@@ -5,7 +5,7 @@ library(ggplot2)
 articles <- read_tsv("clean/articles.tsv")
 
 #tidy up the data frame
-articles |> janitor::clean_names()
+articles <- articles |> janitor::clean_names()
 
 #remove the square brackets in the titles
 tidy_articles <- articles |>
