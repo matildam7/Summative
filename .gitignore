@@ -3,3 +3,5 @@ raw/*
 
 clean/*
 !clean/.gitkeep
+
+.Rhistory
