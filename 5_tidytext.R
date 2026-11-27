@@ -1,6 +1,6 @@
 suppressWarnings(suppressMessages(library(tidyverse)))
 suppressWarnings(suppressMessages(library(tidytext)))
-suppressWarnings(suppressMessages(library(ggplot2)))
+suppressWarnings(suppressMessages(library(janitor)))
 
 articles <- read_tsv("clean/articles.tsv", show_col_types = FALSE)
 
