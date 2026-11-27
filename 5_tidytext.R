@@ -2,7 +2,8 @@ suppressMessages(library(tidyverse))
 suppressMessages(library(tidytext))
 suppressMessages(library(janitor))
 suppressMessages(library(ggplot2))
-articles <- read_tsv("clean/articles.tsv")
+
+articles <- read_tsv("clean/articles.tsv", show_col_types = FALSE)
 
 #tidy up the data frame
 articles <- articles |> janitor::clean_names()
