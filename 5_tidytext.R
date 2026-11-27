@@ -1,7 +1,7 @@
-library(tidyverse)
-library(tidytext)
-library(janitor)
-library(ggplot2)
+suppressMessages(library(tidyverse))
+suppressMessages(library(tidytext))
+suppressMessages(library(janitor))
+suppressMessages(library(ggplot2))
 articles <- read_tsv("clean/articles.tsv")
 
 #tidy up the data frame
