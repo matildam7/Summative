@@ -12,10 +12,16 @@ tidy_articles <- articles |>
   mutate(title = str_replace_all(title, fixed("["), "")) |>
   mutate(title = str_replace_all(title, fixed("]"), "")) 
 
+#output data frame as a csv file 
+write.csv(tidy_articles, "clean/tidy_articles.csv", row.names = FALSE)
+
 #using unnest_tokens to restructure the descriptor terms to have one token per row
 #used 'token' to separate each term by |, meaning each term becomes an individual token even if it includes multiple words
 tidy_articles_with_term <- tidy_articles |>
   unnest_tokens(output = term, input = descriptor_terms, token = 'regex', pattern="\\|")
+
+#output data frame as a csv file 
+write.csv(tidy_articles_with_term, "clean/tidy_articles_with_term.csv", row.names = FALSE)
 
 #create a data frame with year and number of articles published in that year
 #excluding articles with no year present and articles that are due to be published in 2027
@@ -26,3 +32,5 @@ article_year <-tidy_articles |>
     n = n()) |>
   rename(number_of_articles = n)
 
+#output article counts by year data as a csv
+write.csv(article_year, "results/article_counts_by_year.csv", row.names = FALSE)
