@@ -14,6 +14,8 @@ tidy_articles <- articles |>
 
 #output data frame as a csv file 
 write.csv(tidy_articles, "clean/tidy_articles.csv", row.names = FALSE)
+#display message to say which article was saved
+#used message command instead of print as message is easier to use to combine strings
 message("Saved tidy_articles.csv to 'clean' directory, rows: ", nrow(tidy_articles), ", columns: ", ncol(tidy_articles))
 
 #using unnest_tokens to restructure the descriptor terms to have one token per row
