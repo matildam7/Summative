@@ -15,5 +15,5 @@ tidy_articles <- articles |>
 #using unnest_tokens to restructure the descriptor terms to have one token per row
 #used 'token' to separate each term by |, meaning each term becomes an individual token even if it includes multiple words
 tidy_articles_with_term <- tidy_articles |>
-  unnest_tokens(output = term, input = descriptor_terms, token = 'regex', pattern="|")
+  unnest_tokens(output = term, input = descriptor_terms, token = 'regex', pattern="\\|")
 
