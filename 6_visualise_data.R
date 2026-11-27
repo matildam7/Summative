@@ -16,4 +16,13 @@ bar_chart <- ggplot(article_year, aes(x=as.factor(year), y=number_of_articles)) 
 
 ggsave("results/figures/articles_per_year.png", plot = bar_chart, width = 12, height = 5)
 
-
+#plot the most common descriptor terms
+most_common_terms <- tidy_articles_with_term |>
+  count(term, sort = TRUE) |>
+  filter(n > 750 & term != "n/a") |>
+  mutate(term = reorder(term, n))  |>
+  ggplot(aes(term, n)) +
+  geom_col() +
+  xlab(NULL) +
+  coord_flip()
+  ggsave("results/figures/most_common_terms.png", plot = most_common_terms, width = 12, height = 5)
