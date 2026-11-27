@@ -1,4 +1,5 @@
 name: env_2863500
+
 channels:
   - conda-forge
   - bioconda
@@ -7,3 +8,5 @@ dependencies:
   - entrez-direct
   - r-base=4.4.1
   - r-tidyverse=2.0.0    
+  - r-janitor
+  - r-tidytext
