@@ -19,3 +19,4 @@ then
 else
     echo "Missing article names: $missing_names"
 fi
+mkdir results
