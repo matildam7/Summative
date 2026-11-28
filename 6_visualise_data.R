@@ -43,5 +43,11 @@ most_common_terms <- tidy_articles_with_term |>
     unnest_tokens(word, title) |>
     anti_join(stop_words) |> #remove stop words
     filter(! word %in% c('antimicrobial','resistance')) |>
-    filter(str_detect(word, "[a-z]")) #remove tokens that don't contain any letters
+    filter(str_detect(word, "[a-z]"))  #remove tokens that don't contain any letters
+
+#find the most common title words and replace hyphens
+  words <- title_words |>
+    mutate(word = str_replace_all(word, "_", "-")) |>
+    count(word, sort=TRUE) |> 
+    head(100) 
   
