@@ -58,3 +58,13 @@ title_pairs <- tidy_articles |>
     filter(year==YEAR) |> 
   	unnest_tokens(word_pair, title, 
 			token = "ngrams", n = 2)
+
+# remove stop words from the title pairs
+clean_pairs <- title_pairs |> 
+  mutate(word_pair = str_replace_all(word_pair, "_", "-")) |> #replace underscores with hyphens
+  	separate(word_pair, into = c("first","second"),
+		   sep = " ", remove = FALSE) |> 
+  	anti_join(stop_words, by = c("first" = "word")) |>
+  	anti_join(stop_words, by = c("second" = "word")) |>
+  	filter(str_detect(first, "[a-z]") & 
+		 str_detect(second, "[a-z]"))
