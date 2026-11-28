@@ -54,6 +54,7 @@ most_common_terms <- tidy_articles_with_term |>
 #get word pairs from the article titles
 title_pairs <- tidy_articles |> 
     mutate(title = str_replace_all(title, "-", "_")) |>
-  	filter(year==YEAR) |> 
+  	filter(! word_pair %in% c('antimicrobial resistance')) |> 
+    filter(year==YEAR) |> 
   	unnest_tokens(word_pair, title, 
 			token = "ngrams", n = 2)
