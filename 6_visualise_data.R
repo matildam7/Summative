@@ -29,3 +29,19 @@ most_common_terms <- tidy_articles_with_term |>
   xlab(NULL) +
   coord_flip()
   ggsave("results/figures/most_common_terms.png", plot = most_common_terms, width = 12, height = 5)
+
+  #create a word cloud where you can choose which year to view the most common words in article titles 
+
+  #define arguments
+  args = commandArgs(trailingOnly = TRUE)
+  YEAR = as.integer(args)
+  
+  #get the individual words from article titles, exluding stop words and words that will appear in all title( antimicrobial resistance)
+  title_words <- tidy_articles |> 
+    mutate(title = str_replace_all(title, "-", "_")) |> #keep hyphenated words together
+    filter(year==YEAR) |>
+    unnest_tokens(word, title) |>
+    anti_join(stop_words) |> #remove stop words
+    filter(! word %in% c('antimicrobial','resistance')) |>
+    filter(str_detect(word, "[a-z]")) #remove tokens that don't contain any letters
+  
