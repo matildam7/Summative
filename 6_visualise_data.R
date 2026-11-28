@@ -67,3 +67,18 @@ clean_pairs <- title_pairs |>
   	anti_join(stop_words, by = c("second" = "word")) |>
   	filter(str_detect(first, "[a-z]") & 
 		 str_detect(second, "[a-z]"))
+
+#find most common word pairs for article titles
+common_pairs <- clean_pairs |>
+  	count(word_pair, sort=TRUE) |> 
+  	head(100) #top 100
+
+#save results as a csv table
+results <- tibble('rank' = c(1:100),
+                  'word' = words$word,
+		  'word_frequency' = words$n,
+                  'word_pair' = common_pairs$word_pair,
+		  'word_pair_frequency' = common_pairs$n,) |>
+           write_csv(paste('results/word_rankings_',
+                           YEAR,'.csv',sep=''))
+  
