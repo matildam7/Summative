@@ -6,7 +6,7 @@ suppressWarnings(suppressMessages(library(ggplot2)))
 #read in data and save
 tidy_articles <- read.csv("clean/tidy_articles.csv")
 tidy_articles <- tidy_articles |>
-  mutate(year = as.integer(year))
+  mutate(year = parse_number(year))
 tidy_articles_with_term <- read.csv("clean/tidy_articles_with_term.csv")
 article_year <- read.csv("results/article_counts_by_year.csv")
 
