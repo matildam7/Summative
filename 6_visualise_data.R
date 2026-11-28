@@ -36,7 +36,7 @@ most_common_terms <- tidy_articles_with_term |>
   args = commandArgs(trailingOnly = TRUE)
   YEAR = as.integer(args)
   
-  #get the individual words from article titles, exluding stop words and words that will appear in all title( antimicrobial resistance)
+  #get the individual words from article titles, excluding stop words and words that will appear in all title( antimicrobial resistance)
   title_words <- tidy_articles |> 
     mutate(title = str_replace_all(title, "-", "_")) |> #keep hyphenated words together
     filter(year==YEAR) |>
@@ -51,3 +51,9 @@ most_common_terms <- tidy_articles_with_term |>
     count(word, sort=TRUE) |> 
     head(100) 
   
+#get word pairs from the article titles
+title_pairs <- tidy_articles |> 
+    mutate(title = str_replace_all(title, "-", "_")) |>
+  	filter(year==YEAR) |> 
+  	unnest_tokens(word_pair, title, 
+			token = "ngrams", n = 2)
