@@ -4,6 +4,10 @@ suppressWarnings(suppressMessages(library(tidytext)))
 suppressWarnings(suppressMessages(library(ggplot2)))
 suppressWarnings(suppressMessages(library(wordcloud)))
 
+#define arguments
+args = commandArgs(trailingOnly = TRUE)
+  YEAR = as.integer(args)
+
 #read in data and save
 tidy_articles <- read.csv("clean/tidy_articles.csv")
 tidy_articles <- tidy_articles |>
@@ -32,10 +36,6 @@ most_common_terms <- tidy_articles_with_term |>
   xlab(NULL) +
   coord_flip()
   ggsave("results/figures/most_common_terms.png", plot = most_common_terms, width = 12, height = 5)
-
-#define arguments
-args = commandArgs(trailingOnly = TRUE)
-  YEAR = as.integer(args)
 
 palette <- brewer.pal(10, "Set2")
 
