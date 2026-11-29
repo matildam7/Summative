@@ -118,6 +118,8 @@ top_word_per_year <- tidy_articles |>
     slice_max (n, n = 1, with_ties = FALSE) |>
     ungroup()
 
-    #combine most common word and pair by year in one data frame
-    year_common_terms <- left_join(top_word_per_year, top_pair_per_year, by = "year")
-    write_csv(paste('results/most_common_terms_per_year.csv',sep=''))
+#combine most common word and pair by year in one data frame and save as csv to results directory
+year_common_terms <- left_join(top_word_per_year, top_pair_per_year, by = "year")
+write.csv(year_common_terms, "results/most_common_terms_per_year.csv", row.names = FALSE)
+message("Saved most_common_terms_per_year.csv to 'results' directory, rows: ", nrow(year_common_terms), ", columns: ", ncol(year_common_terms))
+    
