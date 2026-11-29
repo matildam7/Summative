@@ -42,7 +42,7 @@ rule processing:
                   "results/article_counts_by_year.csv",
                   word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
             shell:"""
-            Rscript 4.processing.R
+            Rscript 4_processing.R
             """
 rule visualizing:
             "Produce word clouds showing the most common words/word pairs in article titles, a bar chart showing how many articles were published yearly, and a bar chart showing the most common descriptor terms "
