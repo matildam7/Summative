@@ -1,10 +1,17 @@
 #!/bin/bash
+
 #find articles with antimicrobial resistance in the title and then 
 #use a pipeline to pass these articles found into efetch which downloads 
 #the articles into the raw directory into a file called articles.xml and 
 #uses the -format flag to make this an xml file
-esearch -db pubmed -query "antimicrobial resistance[ti]" | 
+#if statement that downloads 20 articles when test parameter in config
+#file is set to true, and downloads all articles if false
+if [ "$test" = "True" ]
+    then esearch -db pubmed -query "antimicrobial resistance[ti]" | 
+efetch -format xml -retmax 20 > raw/articles.xml
+    else esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
+fi
 
 #expected number of articles variable
 expected=$(esearch -db pubmed -query "antimicrobial resistance[ti]" | xtract -pattern ENTREZ_DIRECT -element Count)
