@@ -2,6 +2,7 @@
 suppressWarnings(suppressMessages(library(tidyverse)))
 suppressWarnings(suppressMessages(library(tidytext)))
 suppressWarnings(suppressMessages(library(ggplot2)))
+suppressWarnings(suppressMessages(library(wordcloud)))
 
 #read in data and save
 tidy_articles <- read.csv("clean/tidy_articles.csv")
