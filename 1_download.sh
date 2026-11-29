@@ -1,5 +1,7 @@
 #!/bin/bash
 
+test=${1} #test is the first argument that is next to 1_download.sh in the snakefile
+
 #find articles with antimicrobial resistance in the title and then 
 #use a pipeline to pass these articles found into efetch which downloads 
 #the articles into the raw directory into a file called articles.xml and 
