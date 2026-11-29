@@ -1,7 +1,7 @@
 #!/bin/bash
 #remove xml tags
 #remove all occurrences of <em> or </em> 
- sed -i 's/<em>\|<\/em>//g' clean/articles.tsv
+sed 's/<em>\|<\/em>//g' raw/extracted_articles.tsv > clean/articles.tsv
 #remove all remaining occurrences of < and >
 #using square brackets so that either < or > matched are replaced 
 sed -i 's/[<>]//g' clean/articles.tsv
@@ -19,5 +19,6 @@ then
 else
     echo "Missing article names: $missing_names"
 fi
-mkdir results
-mkdir results/figures
+
+row_count=$(wc -l clean/articles.tsv)
+echo "Number of rows: $row_count"
