@@ -15,9 +15,11 @@ rule setup:
 
 rule download:
             "Download article data"
+            params:
+                  test=config["test"]
             output: "raw/articles.xml"
             shell:"""
-            bash 1_download.sh
+            bash 1_download.sh {params.test}
             """
 rule extract:
             "Extract the Year, PMID, title and descriptor terms from article and check rows and columns"
