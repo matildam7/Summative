@@ -6,7 +6,7 @@
 #uses the -format flag to make this an xml file
 #if statement that downloads 20 articles when test parameter in config
 #file is set to true, and downloads all articles if false
-if [ "$test" = "True" ]
+if [ "${test,,}" = "true" ] #convert to lowercase
     then esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml -retmax 20 > raw/articles.xml
     else esearch -db pubmed -query "antimicrobial resistance[ti]" | 
