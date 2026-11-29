@@ -37,7 +37,7 @@ most_common_terms <- tidy_articles_with_term |>
   coord_flip()
   ggsave("results/figures/most_common_terms.png", plot = most_common_terms, width = 12, height = 5)
 
-palette <- brewer.pal(10, "Set2")
+palette <- brewer.pal(8, "Set2")
 
 # wordcloud for article words
 png(paste('results/figures/wordcloud_',YEAR,'.png',sep=''))
