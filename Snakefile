@@ -51,3 +51,17 @@ rule processing:
             shell """
             Rscript 4.processing.R
             """
+rule visualizing:
+            "Produce word clouds showing the most common words/word pairs in article titles, a bar chart showing how many articles were published yearly, and a bar chart showing the most common descriptor terms "
+            input: "clean/tidy_articles.csv",
+                  "clean/tidy_articles_with_term.csv",
+                  "results/article_counts_by_year.csv",
+                  word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
+            output: "results/figures/articles_per_year.png", 
+                  "results/figures/most_common_terms.png",
+                  fig_word_pairs = expand("results/figures/pairwordcloud_{YEAR}.png", YEAR=config["YEAR"]),
+                  fig_word = expand("results/figures/wordcloud_{YEAR}.png", YEAR=config["YEAR"]),
+                  word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
+            shell """
+            Rscript 5_visualise_data.R
+            """
