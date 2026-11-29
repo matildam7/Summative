@@ -8,7 +8,7 @@
 #file is set to true, and downloads all articles if false
 if [ "${test,,}" = "true" ] #convert to lowercase
     then esearch -db pubmed -query "antimicrobial resistance[ti]" | 
-efetch -format xml -retmax 20 > raw/articles.xml
+efetch -stop 20 -format xml > raw/articles.xml
     else esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
 fi
