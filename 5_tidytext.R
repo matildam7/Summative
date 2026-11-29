@@ -101,7 +101,7 @@ top_word_per_year <- tidy_articles |>
     filter(str_detect(word, "[a-z]")) |> #remove tokens that don't contain any letters
     group_by(year) |>
     count(year, word) |>
-    slice_max (n, n = 1) |>
+    slice_max (n, n = 1, with_ties = FALSE) |>
     ungroup()
 
    top_pair_per_year <- tidy_articles |>
@@ -115,7 +115,7 @@ top_word_per_year <- tidy_articles |>
     group_by(year) |>
     mutate(word_pair = str_replace_all(word_pair, "_", "-")) |> #replace underscores with hyphens
     count(year, word_pair) |>
-    slice_max (n, n = 1) |>
+    slice_max (n, n = 1, with_ties = FALSE) |>
     ungroup()
 
     #combine most common word and pair by year in one data frame
