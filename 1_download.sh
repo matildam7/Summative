@@ -10,7 +10,7 @@ test=${1} #test is the first argument that is next to 1_download.sh in the snake
 #file is set to true, and downloads all articles if false
 if [ "${test,,}" = "true" ] #convert to lowercase
     then esearch -db pubmed -query "antimicrobial resistance[ti]" | 
-efetch -stop 20 -format xml > raw/articles.xml
+efetch -format uid > raw/pmids.txt
     else esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
 fi
