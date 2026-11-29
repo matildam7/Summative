@@ -92,3 +92,14 @@ results <- tibble('rank' = c(1:100),
 		  'word_pair_frequency' = common_pairs$n,) |>
            write_csv(paste('results/word_rankings_',
                            YEAR,'.csv',sep=''))
+
+top_word_per_year <- tidy_articles |>
+    mutate(title = str_replace_all(title, "-", "_")) |> #keep hyphenated words together
+    unnest_tokens(word, title) |>
+    anti_join(stop_words) |> #remove stop words
+    filter(! word %in% c('antimicrobial','resistance')) |>
+    filter(str_detect(word, "[a-z]")) |> #remove tokens that don't contain any letters
+    group_by(year) |>
+    count(year, word) |>
+    slice_max (n, n = 1) |>
+    ungroup()
