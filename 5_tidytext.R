@@ -120,3 +120,4 @@ top_word_per_year <- tidy_articles |>
 
     #combine most common word and pair by year in one data frame
     year_common_terms <- left_join(top_word_per_year, top_pair_per_year, by = "year")
+    write_csv(paste('results/most_common_terms_per_year.csv',sep=''))
