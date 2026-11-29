@@ -33,4 +33,18 @@ most_common_terms <- tidy_articles_with_term |>
   coord_flip()
   ggsave("results/figures/most_common_terms.png", plot = most_common_terms, width = 12, height = 5)
 
-  
+#define arguments
+args = commandArgs(trailingOnly = TRUE)
+  YEAR = as.integer(args)
+
+palette <- brewer.pal(10, "Set2")
+
+# wordcloud for article words
+png(paste('results/figures/wordcloud_',YEAR,'.png',sep=''))
+wordcloud(word_rankings$word, word_rankings$word_frequency, random.order = FALSE, max.words = 50, colors=palette)
+dev.off()
+
+# wordcloud for article word pairs
+png(paste('results/figures/pairwordcloud_',YEAR,'.png',sep=''))
+wordcloud(word_rankings$word_pair, word_rankings$word_pair_frequency,random.order = FALSE,max.words = 50, colors=palette)
+dev.off()
