@@ -1,4 +1,4 @@
-configfile: "config_summative.yml"
+configfile: "config.yaml"
 rule all:
     "The default rule"
     input:  "results/figures/articles_per_year.png",
