@@ -9,5 +9,5 @@ dependencies:
   - r-base=4.4.1
   - r-tidyverse=2.0.0    
   - r-janitor
-  - r-tidytext
-  - r-wordcloud
+  - r-tidytext=0.4.2
+  - r-wordcloud=2.6
