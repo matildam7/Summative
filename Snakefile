@@ -35,6 +35,8 @@ rule clean:
             """
 rule processing:
             "Process the article data in R to find most common terms in titles and descriptor terms, and the number of articles published per year"
+            params:
+                  years=config["YEAR"]
             input: "clean/articles.tsv"
             output: "clean/tidy_articles.csv",
                   "clean/tidy_articles_with_term.csv",
@@ -42,10 +44,12 @@ rule processing:
                   "results/article_counts_by_year.csv",
                   word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
             shell:"""
-            Rscript 4_processing.R
+            Rscript 4_processing.R {params.years}
             """
 rule visualizing:
             "Produce word clouds showing the most common words/word pairs in article titles, a bar chart showing how many articles were published yearly, and a bar chart showing the most common descriptor terms "
+            params:
+                  years=config["YEAR"]
             input: "clean/tidy_articles.csv",
                   "clean/tidy_articles_with_term.csv",
                   "results/article_counts_by_year.csv",
@@ -55,5 +59,5 @@ rule visualizing:
                   fig_word_pairs = expand("results/figures/pairwordcloud_{YEAR}.png", YEAR=config["YEAR"]),
                   fig_word = expand("results/figures/wordcloud_{YEAR}.png", YEAR=config["YEAR"]),
             shell:"""
-            Rscript 5_visualise_data.R
+            Rscript 5_visualise_data.R {params.years}
             """
