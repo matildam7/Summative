@@ -17,7 +17,7 @@ rule download:
             "Download article data"
             output: "raw/articles.xml"
             shell:"""
-            bash 1_data_download.sh
+            bash 1_download.sh
             """
 rule extract:
             "Extract the Year, PMID, title and descriptor terms from article and check rows and columns"
