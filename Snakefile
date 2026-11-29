@@ -12,3 +12,10 @@ rule download:
      shell """
      bash 1_data_download.sh
      """
+rule extract:
+     "Extract the Year, PMID, title and descriptor terms from articles, remove XML tags, and check rows and columns"
+     input: "raw/articles.xml"
+     output: "clean/articles.tsv"
+     shell """
+     bash 2_extract_clean.sh
+     """
