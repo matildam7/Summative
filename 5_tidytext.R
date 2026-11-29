@@ -117,3 +117,6 @@ top_word_per_year <- tidy_articles |>
     count(year, word_pair) |>
     slice_max (n, n = 1) |>
     ungroup()
+
+    #combine most common word and pair by year in one data frame
+    year_common_terms <- left_join(top_word_per_year, top_pair_per_year, by = "year")
