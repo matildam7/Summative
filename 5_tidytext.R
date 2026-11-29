@@ -103,3 +103,17 @@ top_word_per_year <- tidy_articles |>
     count(year, word) |>
     slice_max (n, n = 1) |>
     ungroup()
+
+   top_pair_per_year <- tidy_articles |>
+    mutate(title = str_replace_all(title, "-", "_")) |> #keep hyphenated words together
+    unnest_tokens(word_pair, title, token = "ngrams", n = 2) |>
+    filter(!word_pair %in% c('antimicrobial resistance')) |> 
+    separate(word_pair, into = c("first","second"), sep = " ", remove = FALSE) |> 
+    anti_join(stop_words, by = c("first" = "word")) |>
+    anti_join(stop_words, by = c("second" = "word")) |>
+    filter(str_detect(first, "[a-z]") & str_detect(second, "[a-z]")) |>
+    group_by(year) |>
+    mutate(word_pair = str_replace_all(word_pair, "_", "-")) |> #replace underscores with hyphens
+    count(year, word_pair) |>
+    slice_max (n, n = 1) |>
+    ungroup()
