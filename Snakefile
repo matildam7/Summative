@@ -1,4 +1,4 @@
-configfile: "config.yaml"
+configfile: "snakefile_config.yml"
 rule all:
     "The default rule"
     input:  "results/figures/articles_per_year.png",
