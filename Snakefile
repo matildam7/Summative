@@ -8,10 +8,10 @@ rule all:
             fig_word = expand("results/figures/wordcloud_{YEAR}.png", YEAR=config["YEAR"]),
             word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
 rule setup:
-	      "setup"
-	      shell:"""
-	      mkdir -p results/figures 
-	      """
+            "setup"
+            shell:"""
+            mkdir -p results/figures 
+            """
 
 rule download:
             "Download article data"
@@ -28,14 +28,7 @@ rule extract:
             """
 rule clean:
             "Remove XML tags and check for missing article names"
-            input: "raw/extracted/articles.tsv
-            output: "clean/articles.tsv"
-            shell:"""
-            bash 3_clean_data.sh
-            """
-rule clean:
-            "Remove XML tags and check for missing article names"
-            input: "raw/extracted/articles.tsv
+            input: "raw/extracted_articles.tsv"
             output: "clean/articles.tsv"
             shell:"""
             bash 3_clean_data.sh
@@ -46,7 +39,7 @@ rule processing:
             output: "clean/tidy_articles.csv",
                   "clean/tidy_articles_with_term.csv",
                   "results/most_common_terms_per_year.csv",
-                  "results/article_counts_by_year.csv"
+                  "results/article_counts_by_year.csv",
                   word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
             shell:"""
             Rscript 4.processing.R
@@ -61,7 +54,6 @@ rule visualizing:
                   "results/figures/most_common_terms.png",
                   fig_word_pairs = expand("results/figures/pairwordcloud_{YEAR}.png", YEAR=config["YEAR"]),
                   fig_word = expand("results/figures/wordcloud_{YEAR}.png", YEAR=config["YEAR"]),
-                  word_rankings = expand("results/word_rankings_{YEAR}.csv", YEAR=config["YEAR"])
             shell:"""
             Rscript 5_visualise_data.R
             """
