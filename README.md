@@ -6,24 +6,26 @@ This project aims to investigate trends in PubMed articles that have "antimicrob
 
 ## Setup
 - All code designed to be run from Summative directory and run on BluePebble
-### 1. 
-#### Option A: 
+#### 1. 
+##### Option A: 
 - **scp AHDS_assessment_code_2863500** to BluePebble 
 - **unzip AHDS_assessment_code_2863500.zip** 
 - **cd AHDS_assessment_code_2863500**
    
 ***OR*** 
 
-#### Option B:
+##### Option B:
 - clone the github repository: **git clone git@github.com:matildam7/Summative.git** 
 - **cd Summative**
     
 
-### 2. **conda env create -f environment.yml** - create conda environment
+#### 2. 
+**conda env create -f environment.yml** - create conda environment
 
-### 3. **conda activate env_2863500** - activate conda environment
+#### 3. 
+**conda activate env_2863500** - activate conda environment
 
-### 4. 
+#### 4. 
 - To download all articles, set **test: false** in **snakefile_config.yml**
 - To download 20 articles, set **test: true** in **snakefile_config.yml**
 - Run the pipeline - **snakemake --profile .** 
@@ -40,5 +42,7 @@ This project aims to investigate trends in PubMed articles that have "antimicrob
 - Snakemake (version 7.62) - To run the pipeline
 
 ## Data summary
+Full records for a set of research articles that had "antimicrobial resistance" in their titles were downloaded from PubMed (https://pubmed.ncbi.nlm.nih.gov/), using NCBI E-utilities. This data was downloaded in XML format.
 
-
+## Project code
+### Scripts
