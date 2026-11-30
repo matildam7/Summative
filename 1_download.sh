@@ -11,7 +11,7 @@ test=${1} #test is the first argument that is next to 1_download.sh in the snake
 if [ "${test,,}" = "true" ] #convert to lowercase
     then esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format uid > raw/pmids.txt
-article_ids=$(head -n 20 raw/pmids.txt)
+article_ids=$(tail -n 20 raw/pmids.txt)
 efetch -db pubmed -id $article_ids -format xml > raw/articles.xml
     else esearch -db pubmed -query "antimicrobial resistance[ti]" | 
 efetch -format xml > raw/articles.xml
