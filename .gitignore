@@ -12,3 +12,6 @@ clean/*
 
 #Prevent git from tracking snakemake pipeline information
 .snakemake/
+
+#Prevent git from tracking results directory (which is made by running the snakefile)
+results/*
