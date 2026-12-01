@@ -1,7 +1,14 @@
+#Prevent git from tracking contents of raw directory, with the exception of the .gitkeep so that the empty directory is tracked
 raw/*
 !raw/.gitkeep
 
+#Prevent git from tracking contents of clean directory, with the exception of the .gitkeep so that the empty directory is tracked
+raw/*
 clean/*
 !clean/.gitkeep
 
+#Prevent git from tracking .Rhistory
 .Rhistory
+
+#Prevent git from tracking snakemake pipeline information
+.snakemake/
