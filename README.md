@@ -55,4 +55,7 @@ Full records for a set of research articles that had "antimicrobial resistance" 
 - **4_processing.R** - Process the data to prepare it for visualisation and create csv files showing results for most common descriptor terms, most common article terms per year, and number of articles published per year.
 
 - **5_visualise_data.R** - Create bar graphs showing number of articles published each year and most common descriptor terms used. Create word clouds showing most common words/word pairs in article titles for a selected year.
+    - To select a year to create wordclouds for, set:
+        - **YEAR:** to **< - year of interest>**  
+        - in **snakefile_config.yml**
 
