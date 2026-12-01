@@ -48,7 +48,7 @@ rule processing:
             shell:"""
             Rscript 4_processing.R {params.years}
             """
-rule visualizing:
+rule visualising:
             "Produce word clouds showing the most common words/word pairs in article titles, a bar chart showing how many articles were published yearly, and a bar chart showing the most common descriptor terms "
             params:
                   years=config["YEAR"]
