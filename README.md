@@ -5,7 +5,7 @@
 This project aims to investigate trends in PubMed articles that have "antimicrobial resistance" in their title. Article data was dowloaded, cleaned and analysed to visualise trends in the number of articles published per year, in addition to most common words in article titles and descriptor terms.
 
 ## Setup
-- All code designed to be run from Summative directory and run on BluePebble
+- All code designed to be run on BluePebble from the Summative directory 
 #### 1. 
 ##### Option A: 
 - **scp AHDS_assessment_code_2863500** to BluePebble 
@@ -55,3 +55,4 @@ Full records for a set of research articles that had "antimicrobial resistance" 
 - **4_processing.R** - Process the data to prepare it for visualisation and create csv files showing results for most common descriptor terms, most common article terms per year, and number of articles published per year.
 
 - **5_visualise_data.R** - Create bar graphs showing number of articles published each year and most common descriptor terms used. Create word clouds showing most common words/word pairs in article titles for a selected year.
+
