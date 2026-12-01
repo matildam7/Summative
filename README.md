@@ -46,3 +46,12 @@ Full records for a set of research articles that had "antimicrobial resistance" 
 
 ## Project code
 ### Scripts
+- **1_download.sh** - Downloads the set of PubMed articles
+
+- **2_extract_check.sh** - Extract PMID, article title, year, and descriptor name to a tsv file. Check number of rows and columns.
+
+- **3_clean_data.sh** - Remove XML tags and check for missing article names. 
+
+- **4_processing.R** - Process the data to prepare it for visualisation and create csv files showing results for most common descriptor terms, most common article terms per year, and number of articles published per year.
+
+- **5_visualise_data.R** - Create bar graphs showing number of articles published each year and most common descriptor terms used. Create word clouds showing most common words/word pairs in article titles for a selected year.
